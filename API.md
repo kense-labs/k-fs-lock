@@ -3,8 +3,13 @@
 建议导入名为 `fs_lock`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-try_lock(input, options) -> Result
-lock_diagnostic(error) -> Diagnostic
+lock_diagnostic(rc) -> const u8[:]
+is_locked(handle) -> bool
+is_occupied(root, name) -> bool
+verify_owner(handle) -> bool
+try_lock(root, name, handle) -> i64
+unlock(handle) -> i64
+with_lock<Body>(root, name) -> i64
 ```
 
 | 契约 | 含义 |

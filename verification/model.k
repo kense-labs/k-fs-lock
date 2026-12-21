@@ -20,5 +20,9 @@ fn main() {
         law(k, want, actual, ok); k += 1;
         let p = str(root, "/x.lock"); if stat_kind(p, false) != 0 { delete_file(p); }
     }
+    var h = fs_lock::Lock { .. };
+    let rc_acq = fs_lock::try_lock(root, "chk", h);
+    let post_chk = fs_lock::is_locked(h) && fs_lock::is_occupied(root, "chk") && fs_lock::verify_owner(h) && fs_lock::unlock(h) == 0 && !fs_lock::is_locked(h) && !fs_lock::is_occupied(root, "chk");
+    law(k, true, rc_acq == 0, post_chk);
     assert(delete_dir(root));
 }

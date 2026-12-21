@@ -2,6 +2,14 @@
 
 All notable changes to `k-fs-lock` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `is_locked`, `is_occupied`, and `verify_owner`.
+
+### Changed
+- Optimized `try_lock` path and token formatting to avoid variadic `format`/`str` overhead.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

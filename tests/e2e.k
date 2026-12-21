@@ -8,7 +8,8 @@ fn child(root: const u8[:]) -> i32 {
 }
 fn main() {
     let root = str("lock-", random_seed()); assert(make_dir(root)); let p = str(root, "/shared.lock");
-    var h = fs_lock::Lock { .. }; assert(fs_lock::try_lock(root, "shared", h) == 0 && child(root) == 23);
+    var h = fs_lock::Lock { .. }; assert(!fs_lock::is_locked(h) && !fs_lock::is_occupied(root, "shared"));
+    assert(fs_lock::try_lock(root, "shared", h) == 0 && fs_lock::is_locked(h) && fs_lock::is_occupied(root, "shared") && fs_lock::verify_owner(h) && child(root) == 23);
     var stale = h; assert(fs_lock::unlock(h) == 0 && child(root) == 0);
     assert(fs_lock::try_lock(root, "shared", h) == 0 && fs_lock::unlock(stale) == 3 && fs_lock::unlock(h) == 0);
     assert(write_file(p, "") && fs_lock::try_lock(root, "shared", h) == 2 && stat_size(p, false) == 0 && delete_file(p));
